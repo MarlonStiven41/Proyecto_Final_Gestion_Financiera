@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Balance General - Gestión Financiera</title>
+  <link rel="stylesheet" href="balanced.css" />
+  <link rel="icon" href="../imagen/pagina.png" type="image/x-icon">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Gestión Financiera Profesional</div>
+    <nav class="nav">
+      <a href="../estadoDeResultado/resultado.html" class="nav-link">Estado de Resultados</a>
+      <a href="../balanced/balanced.html" class="nav-link">Balance General</a>
+      <a href="../Indicadores/indicador.html" class="nav-link">Indicadores Financieros</a>
+      <a href="../vertical/vertical.html" class="nav-link">Análisis Vertical</a>
+      <a href="../horizontal/horizontal.html" class="nav-link">Análisis Horizontal</a>
+      <a href="../sesion/index.html" class="nav-link">Salir</a>
+      <a href="https://wa.me/573115820780?text=Hola%20necesito%20ayuda%20con%20la%20aplicaci%C3%B3n" class="nav-link" target="_blank" rel="noopener noreferrer">Ayuda</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <h1>Balance General</h1>
+      <p class="muted">Ingresa los datos para cada sección. El sistema calculará totales y verificará que el balance cuadre.</p>
+
+      <div class="grid-3">
+        <!-- Activos Corrientes -->
+        <div class="card">
+          <h3>Activos Corrientes</h3>
+          <div id="currentAssetsList" class="line-list"></div>
+
+          <div class="row">
+            <input type="text" id="caName" placeholder="Descripción (ej. Efectivo y equivalentes)" />
+            <input type="number" id="caAmount" placeholder="Monto" step="0.01" min="0" />
+            <button id="addCA" class="btn small">Agregar</button>
+          </div>
+          <div class="muted small">Total Activos Corrientes: <strong id="totalCurrentAssets">$0</strong></div>
+        </div>
+
+        <!-- Activos No Corrientes -->
+        <div class="card">
+          <h3>Activos No Corrientes</h3>
+          <div id="nonCurrentAssetsList" class="line-list"></div>
+
+          <div class="row">
+            <input type="text" id="ncaName" placeholder="Descripción (ej. Propiedad, planta y equipo)" />
+            <input type="number" id="ncaAmount" placeholder="Monto" step="0.01" min="0" />
+            <button id="addNCA" class="btn small">Agregar</button>
+          </div>
+          <div class="muted small">Total Activos No Corrientes: <strong id="totalNonCurrentAssets">$0</strong></div>
+        </div>
+
+        <!-- Pasivos Corrientes -->
+        <div class="card">
+          <h3>Pasivos Corrientes</h3>
+          <div id="currentLiabilitiesList" class="line-list"></div>
+
+          <div class="row">
+            <input type="text" id="clName" placeholder="Descripción (ej. Cuentas por pagar)" />
+            <input type="number" id="clAmount" placeholder="Monto" step="0.01" min="0" />
+            <button id="addCL" class="btn small">Agregar</button>
+          </div>
+          <div class="muted small">Total Pasivos Corrientes: <strong id="totalCurrentLiabilities">$0</strong></div>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <!-- Pasivos No Corrientes -->
+        <div class="card">
+          <h3>Pasivos No Corrientes</h3>
+          <div id="nonCurrentLiabilitiesList" class="line-list"></div>
+
+          <div class="row">
+            <input type="text" id="nclName" placeholder="Descripción (ej. Deuda a largo plazo)" />
+            <input type="number" id="nclAmount" placeholder="Monto" step="0.01" min="0" />
+            <button id="addNCL" class="btn small">Agregar</button>
+          </div>
+          <div class="muted small">Total Pasivos No Corrientes: <strong id="totalNonCurrentLiabilities">$0</strong></div>
+        </div>
+
+        <!-- Patrimonio -->
+        <div class="card">
+          <h3>Patrimonio</h3>
+          <div id="equityList" class="line-list"></div>
+
+          <div class="row">
+            <input type="text" id="eqName" placeholder="Descripción (ej. Capital social)" />
+            <input type="number" id="eqAmount" placeholder="Monto" step="0.01" min="0" />
+            <button id="addEQ" class="btn small">Agregar</button>
+          </div>
+          <div class="muted small">Total Patrimonio: <strong id="totalEquity">$0</strong></div>
+        </div>
+
+        <!-- Resumen y acciones -->
+        <div class="card">
+          <h3>Resumen</h3>
+          <table class="results-table">
+            <tbody>
+              <tr><td>Total Activos</td><td id="r_totalAssets">$0</td></tr>
+              <tr><td>Total Pasivos</td><td id="r_totalLiabilities">$0</td></tr>
+              <tr><td>Total Patrimonio</td><td id="r_totalEquity">$0</td></tr>
+              <tr><td><strong>Pasivos + Patrimonio</strong></td><td id="r_liabilitiesEquity"><strong>$0</strong></td></tr>
+            </tbody>
+          </table>
+
+          <div class="status" id="balanceStatus">
+            <span class="muted">Estado del balance:</span>
+            <div id="statusBadge" class="badge neutral">Sin calcular</div>
+          </div>
+
+          <div class="row" style="margin-top:0.8rem">
+            <button id="calculateBalance" class="btn primary">Calcular</button>
+            <button id="resetBalance" class="btn">Limpiar</button>
+          </div>
+
+          <div class="muted small" style="margin-top:0.6rem">Los datos se guardan localmente en tu navegador.</div>
+        </div>
+      </div>
+
+      <!-- Tabla detallada (opcional) -->
+      <section class="card">
+        <h3>Detalle del Balance</h3>
+        <div class="tables-grid">
+          <div>
+            <h4>Activos</h4>
+            <table class="table small" id="assetsDetail">
+              <thead><tr><th>Descripción</th><th>Monto</th><th></th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div>
+            <h4>Pasivos y Patrimonio</h4>
+            <table class="table small" id="liabilitiesDetail">
+              <thead><tr><th>Descripción</th><th>Monto</th><th></th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>© <strong>Gestión Financiera</strong></div>
+  </footer>
+
+  <script src="balanced.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Indicadores Financieros - Gestión</title>
+  <link rel="stylesheet" href="indicador.css" />
+  <link rel="icon" href="../imagen/pagina.png" type="image/x-icon">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Gestión Financiera Profesional</div>
+    <nav class="nav">
+      <a href="../estadoDeResultado/resultado.html" class="nav-link">Estado de Resultados</a>
+      <a href="../balanced/balanced.html" class="nav-link">Balance General</a>
+      <a href="../Indicadores/indicador.html" class="nav-link">Indicadores Financieros</a>
+      <a href="../vertical/vertical.html" class="nav-link">Análisis Vertical</a>
+      <a href="../horizontal/horizontal.html" class="nav-link">Análisis Horizontal</a>
+      <a href="../sesion/index.html" class="nav-link">Salir</a>
+      <a href="https://wa.me/573115820780?text=Hola%20necesito%20ayuda%20con%20la%20aplicaci%C3%B3n" class="nav-link" target="_blank" rel="noopener noreferrer">Ayuda</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <h1>Indicadores Financieros</h1>
+      <p class="muted">Ingresa los valores base y el sistema calculará los indicadores automáticamente.</p>
+
+      <div class="card grid-2">
+        <div>
+          <h3>Datos base Activos y Pasivos</h3>
+          <label class="field"><span class="label">Activo Corriente</span><input id="assetCurrent" type="number" step="0.01" value="0" /></label>
+          <label class="field"><span class="label">Inventarios</span><input id="inventories" type="number" step="0.01" value="0" /></label>
+          <label class="field"><span class="label">Pasivo Corriente</span><input id="liabCurrent" type="number" step="0.01" value="0" /></label>
+          <label class="field"><span class="label">Total Activos</span><input id="totalAssets" type="number" step="0.01" value="0" /></label>
+          <label class="field"><span class="label">Total Pasivos</span><input id="totalLiabilities" type="number" step="0.01" value="0" /></label>
+          <label class="field"><span class="label">Total Patrimonio</span><input id="totalEquity" type="number" step="0.01" value="0" /></label>
+          <label class="field"><span class="label">Obligaciones Financieras</span><input id="financialOblig" type="number" step="0.01" value="0" /></label>
+        </div>
+
+        <div>
+          <h3>Datos base Resultados</h3>
+          <label class="field"><span class="label">Ingresos Operacionales</span><input id="revenue" type="number" step="0.01" value="0" /></label>
+          <label class="field"><span class="label">Utilidad Operacional</span><input id="operatingProfit" type="number" step="0.01" value="0" /></label>
+          <label class="field"><span class="label">Gastos Financieros</span><input id="financialExpense" type="number" step="0.01" value="0" /></label>
+          <label class="field"><span class="label">Utilidad Antes de Impuestos</span><input id="ebt" type="number" step="0.01" value="0" /></label>
+          <label class="field"><span class="label">Depreciaciones y Amortizaciones</span><input id="dandA" type="number" step="0.01" value="0" /></label>
+          <label class="field"><span class="label">Utilidad Neta</span><input id="netProfit" type="number" step="0.01" value="0" /></label>
+          <label class="field"><span class="label">Costo de Ventas</span><input id="cogs" type="number" step="0.01" value="0" /></label>
+        </div>
+      </div>
+
+      <div class="card actions">
+        <div class="row">
+          <button id="calcIndicators" class="btn primary">Calcular Indicadores</button>
+          <button id="resetIndicators" class="btn">Limpiar</button>
+          <button id="saveIndicators" class="btn">Guardar</button>
+        </div>
+        <div class="muted small">Los resultados se muestran en formato porcentaje o ratio. Datos guardados en el navegador.</div>
+      </div>
+
+      <section class="card">
+        <h3>Indicadores de Liquidez</h3>
+        <table class="results-table" id="liquidityTable">
+          <tbody>
+            <tr><td>Capital de Trabajo</td><td id="r_workingCapital">$0</td></tr>
+            <tr><td>Razón de Liquidez (Current Ratio)</td><td id="r_currentRatio">0.00</td></tr>
+            <tr><td>Prueba Ácida (Quick Ratio)</td><td id="r_quickRatio">0.00</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <h3>Indicadores de Endeudamiento</h3>
+        <table class="results-table" id="debtTable">
+          <tbody>
+            <tr><td>Endeudamiento Total (Debt/Assets)</td><td id="r_debtToAssets">0.00</td></tr>
+            <tr><td>Concentración de Endeudamiento Corto Plazo</td><td id="r_shortConcentration">0.00</td></tr>
+            <tr><td>Endeudamiento Financiero</td><td id="r_finDebt">0.00</td></tr>
+            <tr><td>Apalancamiento Financiero Total (Assets/Equity)</td><td id="r_leverage">0.00</td></tr>
+            <tr><td>Endeudamiento a Corto Plazo</td><td id="r_shortDebtToAssets">0.00</td></tr>
+            <tr><td>Cobertura de Intereses (Interest Coverage)</td><td id="r_interestCoverage">0.00</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <h3>Indicadores de Rentabilidad</h3>
+        <table class="results-table" id="profitTable">
+          <tbody>
+            <tr><td>EBITA</td><td id="r_ebita">$0</td></tr>
+            <tr><td>Margen Neto</td><td id="r_netMargin">0.00</td></tr>
+            <tr><td>Rentabilidad del Activo (ROA)</td><td id="r_roa">0.00</td></tr>
+            <tr><td>Rentabilidad del Patrimonio (ROE)</td><td id="r_roe">0.00</td></tr>
+            <tr><td>Rotación de Inventarios</td><td id="r_inventoryTurnover">0.00</td></tr>
+            <tr><td>Días de Inventario</td><td id="r_daysInventory">0.00</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>© <strong>Gestión Financiera</strong></div>
+  </footer>
+
+  <script src="indicador.js"></script>
+</body>
+</html>

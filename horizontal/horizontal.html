@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Análisis Horizontal - Gestión Financiera</title>
+  <link rel="stylesheet" href="horizontal.css" />
+  <link rel="icon" href="../imagen/pagina.png" type="image/x-icon">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Gestión Financiera Profesional</div>
+    <nav class="nav">
+      <a href="../estadoDeResultado/resultado.html" class="nav-link">Estado de Resultados</a>
+      <a href="../balanced/balanced.html" class="nav-link">Balance General</a>
+      <a href="../Indicadores/indicador.html" class="nav-link">Indicadores Financieros</a>
+      <a href="../vertical/vertical.html" class="nav-link">Análisis Vertical</a>
+      <a href="../horizontal/horizontal.html" class="nav-link">Análisis Horizontal</a>
+      <a href="../sesion/index.html" class="nav-link">Salir</a>
+      <a href="https://wa.me/573115820780?text=Hola%20necesito%20ayuda%20con%20la%20aplicaci%C3%B3n" class="nav-link" target="_blank" rel="noopener noreferrer">Ayuda</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <h1>Análisis Horizontal</h1>
+      <p class="muted">Ingresa las partidas y los valores para dos periodos. El sistema calculará la variación absoluta y la variación porcentual (horizontal).</p>
+
+      <div class="card grid-2">
+        <div>
+          <h3>Agregar partida</h3>
+          <div class="row">
+            <input type="text" id="hName" placeholder="Descripción (ej. Ventas netas)" />
+            <input type="number" id="hBase" placeholder="Año Base" step="0.01" />
+            <input type="number" id="hCompare" placeholder="Año Comparado" step="0.01" />
+            <button id="addH" class="btn small">Agregar</button>
+          </div>
+          <div class="muted small">Puedes agregar tantas partidas como necesites. Se calcularán variaciones automáticamente.</div>
+        </div>
+
+        <div>
+          <h3>Acciones</h3>
+          <div class="row">
+            <button id="calcH" class="btn primary">Calcular Análisis</button>
+            <button id="resetH" class="btn">Limpiar</button>
+            <button id="saveH" class="btn">Guardar</button>
+          </div>
+          <div class="muted small" style="margin-top:0.6rem">Los resultados se guardan localmente en tu navegador.</div>
+        </div>
+      </div>
+
+      <section class="card">
+        <h3>Resultados Análisis Horizontal</h3>
+        <table class="table" id="horizontalTable">
+          <thead>
+            <tr>
+              <th>Descripción</th>
+              <th>Año Base</th>
+              <th>Año Comparado</th>
+              <th>Variación Absoluta</th>
+              <th>Variación %</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+          <tfoot>
+            <tr>
+              <td><strong>Totales</strong></td>
+              <td id="totalBase">$0</td>
+              <td id="totalCompare">$0</td>
+              <td id="totalAbs">$0</td>
+              <td id="totalPct">—</td>
+              <td></td>
+            </tr>
+          </tfoot>
+        </table>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>© <strong>Gestión Financiera</strong></div>
+  </footer>
+
+  <script src="horizontal.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+:root{
+  --bg:#f4f7fb;
+  --card:#ffffff;
+  --accent:#2b6ef6;
+  --muted:#6b7280;
+  --danger:#e02424;
+  --radius:12px;
+  --shadow: 0 6px 20px rgba(18, 38, 63, 0.08);
+  --glass: rgba(255,255,255,0.6);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background: linear-gradient(180deg,#eef2ff 0%, #f4f7fb 100%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:32px;
+  color:#0f172a;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+.container{width:100%;max-width:420px}
+
+.card{
+  background:var(--card);
+  border-radius:var(--radius);
+  padding:28px;
+  box-shadow:var(--shadow);
+  transition:transform .18s ease, box-shadow .18s ease;
+  border:1px solid rgba(15,23,42,0.04);
+}
+
+.card:focus-within{transform:translateY(-4px); box-shadow:0 12px 30px rgba(18,38,63,0.12)}
+
+.brand{
+  margin:0 0 18px 0;
+  font-size:20px;
+  letter-spacing:0.2px;
+  color:var(--accent);
+}
+
+.field{margin-bottom:14px}
+label{display:block;font-size:13px;margin-bottom:6px;color:var(--muted)}
+input[type="text"], input[type="password"]{
+  width:100%;
+  padding:12px 14px;
+  border-radius:10px;
+  border:1px solid rgba(15,23,42,0.08);
+  background:linear-gradient(180deg, #fff, #fbfdff);
+  font-size:15px;
+  outline:none;
+  transition:box-shadow .12s ease, border-color .12s ease;
+}
+input:focus{box-shadow:0 6px 18px rgba(43,110,246,0.08); border-color:var(--accent)}
+
+.passwordWrap{display:flex; gap:8px; align-items:center}
+.iconBtn{
+  background:transparent;
+  border:none;
+  cursor:pointer;
+  font-size:16px;
+  padding:8px;
+  border-radius:8px;
+}
+.iconBtn:focus{outline:2px solid rgba(43,110,246,0.14)}
+
+.help{font-size:12px;color:var(--muted);margin-top:6px}
+.error{color:var(--danger);font-size:13px;margin:6px 0 0;min-height:18px}
+
+.row.between{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.checkbox{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.link{font-size:13px;color:var(--accent);text-decoration:none}
+.link:hover{text-decoration:underline}
+
+.btn{width:100%;padding:12px;border-radius:10px;border:none;font-size:15px;cursor:pointer;margin-top:6px}
+.btn.primary{background:linear-gradient(90deg,var(--accent),#1e4be8);color:#fff;box-shadow:0 8px 20px rgba(43,110,246,0.12)}
+.btn.secondary{background:transparent;border:1px solid rgba(15,23,42,0.06);color:var(--muted)}
+
+.divider{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px;margin:12px 0}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#e6eefc,transparent)}
+
+.cardFooter{margin-top:14px;text-align:center;color:var(--muted);font-size:13px}
+
+.strength{height:6px;border-radius:6px;background:#f1f5f9;margin-top:8px;overflow:hidden}
+.strength > i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#f97316,#16a34a);transition:width .25s ease}
+
+.serverError{color:var(--danger);margin-top:10px;min-height:18px}
+
+/* Responsive */
+@media (max-width:420px){
+  .card{padding:20px}
+  .brand{font-size:18px}
+}
